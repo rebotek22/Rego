@@ -183,3 +183,24 @@ app.post("/api/models/unload", async (req, res) => {
 });
 
 app.listen(8082, () => console.log("Rego Orchestrator running on port 8082"));
+
+// Day 5: Single-GPU VRAM Auto-Swapper (unloads active LLMs before ComfyUI renders)
+app.post("/api/media/prepare", async (req, res) => {
+  const gpus = getGpus();
+  if (gpus.length <= 1) {
+    try {
+      const files = fs.readdirSync(MODELS_DIR).filter((f) => f.endsWith(".gguf"));
+      for (const model of files) {
+        await fetch(`${LLM_URL}/models/unload`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ model }),
+        }).catch(() => {});
+      }
+      return res.json({ swapped: true, message: "Unloaded LLMs to free VRAM for ComfyUI." });
+    } catch (err) {
+      return res.status(500).json({ error: err.message });
+    }
+  }
+  res.json({ swapped: false, message: "Multi-GPU detected; no swap needed." });
+});
