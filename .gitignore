@@ -47,3 +47,10 @@ __pycache__/
 .idea/
 # The Desktop app builds TeamHub for a source checkout here.
 .simplexai-runtime/
+
+# Rego local models and generated media
+models/
+comfyui/models/
+comfyui/output/
+*.gguf
+*.safetensors
