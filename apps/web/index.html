@@ -1,19 +1,27 @@
-<!doctype html>
-<html lang="en">
+﻿<!doctype html>
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="description"
-      content="Linger: where people and agents work together in Rooms"
+      content="Rego: local-first AI workstation agent"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <title>Linger</title>
+    <title>Rego</title>
+    <script>
+      (function () {
+        const saved = localStorage.getItem("rego-theme") || "dark";
+        document.documentElement.classList.toggle("dark", saved === "dark");
+      })();
+    </script>
   </head>
   <body>
+    <div id="rego-topbar-root"></div>
     <div id="root"></div>
+    <script type="module" src="/src/rego-entry.tsx"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
