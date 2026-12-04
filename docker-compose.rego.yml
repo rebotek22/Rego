@@ -19,6 +19,27 @@
               capabilities: [gpu]
     command: ["--host", "0.0.0.0", "--port", "8080", "--models-dir", "/models"]
 
+  rego-orchestrator:
+    build: ./rego-orchestrator
+    container_name: rego-orchestrator
+    restart: unless-stopped
+    ports:
+      - "8082:8082"
+    volumes:
+      - ./models:/models
+    environment:
+      - MODELS_DIR=/models
+      - LLM_URL=http://rego-llm:8080
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=utility
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
   rego-media:
     image: yanwk/comfyui-boot:cu124-slim
     container_name: rego-media
